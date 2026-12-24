@@ -5,15 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Patrick+Hand&display=swap">
 <style>
-:root{color-scheme:light;--wall:#ffd3cc;--floor:#e58f8b;--tree:#1d7a59;--dark:#0e4a38;--red:#c8203c;--ink:#33201f}
+:root{color-scheme:light;--wall:#ffd3e6;--floor:#f7a6c8;--tree:#f58ab6;--dark:#8c1f55;--red:#dc3a83;--ink:#4a2038}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--wall);color:var(--ink);font:20px/1.6 "Patrick Hand","Segoe Print",cursive;overflow-x:clip}
 h1,h2,.sig{font-family:Pacifico,Georgia,serif;font-weight:400;line-height:1.3;margin:0}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 button:focus-visible{outline:3px solid var(--dark);outline-offset:5px;border-radius:10px}
-.scene{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#ffe3dc,var(--wall) 70%)}
-.scene:after{content:"";position:absolute;inset:auto 0 0;height:20%;background:var(--floor);border-top:10px solid #fff1ee}
+.scene{position:fixed;inset:0;overflow:hidden;background:repeating-linear-gradient(90deg,#fff6 0 34px,#fff0 34px 68px),linear-gradient(#fff0f7,var(--wall) 70%)}
+.scene:after{content:"";position:absolute;inset:auto 0 0;height:20%;background:var(--floor);border-top:10px solid #fff}
+.fall i{position:absolute;top:-24px;opacity:.75;animation:fl linear infinite}@keyframes fl{to{transform:translate3d(var(--x),106vh,0) rotate(200deg)}}
+.fall i,#pop i{width:18px;height:18px;clip-path:path("M9 17C-7 7 3-3 9 4C15-3 25 7 9 17z")}
 .scene svg{position:absolute;bottom:14%;left:50%;height:66%;width:auto;transform:translateX(-50%);z-index:1}
 .b{animation:tw 1.8s ease-in-out infinite alternate}.b:nth-of-type(3n){animation-delay:-.6s}.b:nth-of-type(3n+1){animation-delay:-1.2s}
 @keyframes tw{from{opacity:.55}to{opacity:1}}
@@ -24,7 +26,7 @@ button:focus-visible{outline:3px solid var(--dark);outline-offset:5px;border-rad
 @keyframes hop{0%,70%,100%{transform:none}78%{transform:translateY(-9px) rotate(-2.5deg)}86%{transform:translateY(0) rotate(2deg)}93%{transform:rotate(-1deg)}}
 .gift>*{position:absolute}
 .gift svg{display:block;overflow:visible}
-.in{left:8%;right:8%;top:39%;height:22%;background:#7d0f24}
+.in{left:8%;right:8%;top:39%;height:22%;background:#9c2460}
 .slip{left:17%;right:17%;top:44%;height:52%;background:#fff;border-radius:8px;display:grid;place-content:start center;padding-top:13%;font:400 clamp(16px,4.6vw,23px)/1.2 Pacifico,serif;color:var(--dark);transition:transform .8s cubic-bezier(.3,1.3,.5,1) .5s}
 .box{left:0;top:0;width:100%}
 .lid{left:0;top:0;width:100%;transition:transform .9s cubic-bezier(.3,.7,.5,1) .15s,opacity .4s .7s}
@@ -34,16 +36,16 @@ button:focus-visible{outline:3px solid var(--dark);outline-offset:5px;border-rad
 .open .slip{transform:translateY(-78%)}
 .open h1,.open .hint{opacity:0}
 .done #shut{opacity:0;transform:translateY(80px);pointer-events:none}
-#pop i{position:fixed;left:50%;top:66%;width:12px;height:12px;z-index:4;border-radius:3px;pointer-events:none;opacity:0}
+#pop i{position:fixed;left:50%;top:66%;z-index:4;pointer-events:none;opacity:0}
 .open #pop i{animation:pop 1.9s cubic-bezier(.15,.7,.4,1) .4s}
 @keyframes pop{0%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
 main{position:relative;z-index:3;padding:90px 16px 60px;display:none}
 .done main{display:block;animation:up .8s cubic-bezier(.2,.9,.3,1.1)}
 @keyframes up{from{opacity:0;transform:translateY(80px) scale(.85)}}
-article{max-width:600px;margin:auto;padding:14px;border-radius:22px;background:repeating-linear-gradient(45deg,var(--red) 0 16px,#fff 16px 32px);box-shadow:0 24px 44px -14px #7a3a3a}
+article{max-width:600px;margin:auto;padding:22px;border-radius:24px;background:radial-gradient(circle,#fff 6.5px,#fff0 7.5px) 0 0/22px 22px round,#f487b4;box-shadow:0 24px 44px -14px #a8487a}
 .pg{background:#fff;border-radius:12px;padding:26px clamp(20px,5vw,46px) 34px}
-.pg svg{display:block;width:96px;margin:0 auto 6px}
-h2{font-size:clamp(31px,8vw,44px);color:var(--red);text-align:center;margin-bottom:20px;outline:0}
+.pg svg{display:block;width:130px;margin:0 auto 4px}
+h2{line-height:1.5;font-size:clamp(29px,7.6vw,37px);color:var(--red);text-align:center;margin-bottom:20px;outline:0}
 .pg p{margin:0 0 16px}
 .sig{font-size:36px;color:var(--dark)}
 .pill{min-height:44px;padding:4px 22px;border-radius:30px;background:var(--dark);color:#fff;font-size:18px}
@@ -51,25 +53,25 @@ h2{font-size:clamp(31px,8vw,44px);color:var(--red);text-align:center;margin-bott
 #mus{position:absolute;top:24px;right:16px;z-index:5}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body id="all">
-<div class="scene" aria-hidden="true"><svg viewBox="0 0 400 520"><rect x="178" y="450" width="44" height="66" fill="#8a4a3c"/><g fill="var(--tree)"><path d="M200 230L30 440q170 50 340 0z" fill="#17674b"/><path d="M200 140L62 330q138 44 276 0z"/><path d="M200 50L98 220q102 34 204 0z" fill="#258c67"/></g><path d="M112 196q90 40 168-14M84 300q120 50 220-18M56 406q150 56 278-22" fill="none" stroke="#ffe9b8" stroke-width="5" stroke-linecap="round"/><path d="M200 8l13 28 31 4-23 21 6 31-27-15-27 15 6-31-23-21 31-4z" fill="#ffc94d"/><g id="balls"></g></svg></div>
+<div class="scene" aria-hidden="true"><div class="fall" id="fall"></div><svg viewBox="0 0 400 520"><rect x="178" y="450" width="44" height="66" fill="#b9737f"/><g fill="var(--tree)"><path d="M200 230L30 440q170 50 340 0z" fill="#e2659c"/><path d="M200 140L62 330q138 44 276 0z"/><path d="M200 50L98 220q102 34 204 0z" fill="#ffb0d0"/></g><path d="M112 196q90 40 168-14M84 300q120 50 220-18M56 406q150 56 278-22" fill="none" stroke="#fff" stroke-dasharray="0 13" stroke-width="9" stroke-linecap="round"/><g id="balls"></g><g fill="#dc3a83"><g transform="translate(200 46) scale(1.35)"><path d="M0 0C-14-24-42-22-40 0S-14 22 0 0C14-24 42-22 40 0S14 22 0 0zM-3 4L-22 42l11-3 6 9L3 6zM3 4L22 42l-11-3-6 9L-3 6z"/><circle r="8" fill="#fff"/></g><g transform="translate(150 262) scale(.62)"><path d="M0 0C-14-24-42-22-40 0S-14 22 0 0C14-24 42-22 40 0S14 22 0 0zM-3 4L-22 42l11-3 6 9L3 6zM3 4L22 42l-11-3-6 9L-3 6z"/><circle r="8" fill="#fff"/></g><g transform="translate(252 352) scale(.7)"><path d="M0 0C-14-24-42-22-40 0S-14 22 0 0C14-24 42-22 40 0S14 22 0 0zM-3 4L-22 42l11-3 6 9L3 6zM3 4L22 42l-11-3-6 9L-3 6z"/><circle r="8" fill="#fff"/></g><g transform="translate(222 172) scale(.5)"><path d="M0 0C-14-24-42-22-40 0S-14 22 0 0C14-24 42-22 40 0S14 22 0 0zM-3 4L-22 42l11-3 6 9L3 6zM3 4L22 42l-11-3-6 9L-3 6z"/><circle r="8" fill="#fff"/></g></g></svg></div>
 <section id="shut">
 <h1>Merry Christmas, Taylor!</h1>
 <div class="low">
 <button class="gift" id="gift" aria-label="Open the present for Taylor">
 <span class="in"></span><span class="slip">For Taylor</span>
-<svg class="box" viewBox="0 0 300 300"><path d="M24 148H276V286q0 12-12 12H36q-12 0-12-12z" fill="var(--red)"/><path d="M200 148h76V286q0 12-12 12H200z" fill="#a9152f"/><g fill="#ffb9b5"><circle cx="60" cy="185" r="7"/><circle cx="98" cy="222" r="7"/><circle cx="60" cy="260" r="7"/><circle cx="202" cy="222" r="7"/><circle cx="240" cy="185" r="7"/><circle cx="240" cy="260" r="7"/></g><path d="M130 148h40v150h-40z" fill="#fff4ee"/></svg>
-<svg class="lid" viewBox="0 0 300 300"><path d="M150 88Q90 10 52 44t98 48Q210 10 248 44T150 92z" fill="#fff4ee" stroke="#e9b9ae" stroke-width="4"/><path d="M150 92l-46 26M150 92l46 26" stroke="#fff4ee" stroke-width="16" stroke-linecap="round"/><rect x="12" y="102" width="276" height="50" rx="9" fill="#dc3350"/><path d="M200 102h79q9 0 9 9v32q0 9-9 9h-79z" fill="#c12440"/><path d="M130 102h40v50h-40z" fill="#fff4ee"/><circle cx="150" cy="90" r="16" fill="#fff" stroke="#e9b9ae" stroke-width="4"/></svg>
+<svg class="box" viewBox="0 0 300 300"><path d="M24 148H276V286q0 12-12 12H36q-12 0-12-12z" fill="var(--red)"/><path d="M200 148h76V286q0 12-12 12H200z" fill="#c42c72"/><g fill="#ffd3e6"><circle cx="60" cy="185" r="7"/><circle cx="98" cy="222" r="7"/><circle cx="60" cy="260" r="7"/><circle cx="202" cy="222" r="7"/><circle cx="240" cy="185" r="7"/><circle cx="240" cy="260" r="7"/></g><path d="M130 148h40v150h-40z" fill="#fff5fa"/></svg>
+<svg class="lid" viewBox="0 0 300 300"><path d="M150 88Q90 10 52 44t98 48Q210 10 248 44T150 92z" fill="#fff5fa" stroke="#f3a9cb" stroke-width="4"/><path d="M150 92l-46 26M150 92l46 26" stroke="#fff5fa" stroke-width="16" stroke-linecap="round"/><rect x="12" y="102" width="276" height="50" rx="9" fill="#f0609f"/><path d="M200 102h79q9 0 9 9v32q0 9-9 9h-79z" fill="#d5458a"/><path d="M130 102h40v50h-40z" fill="#fff5fa"/><circle cx="150" cy="90" r="16" fill="#fff" stroke="#f3a9cb" stroke-width="4"/></svg>
 </button>
 <p class="hint">Tap your present to open it</p>
 </div>
 </section>
 <div id="pop" aria-hidden="true"></div>
 <main><article><div class="pg">
-<svg viewBox="0 0 96 90" aria-hidden="true"><path d="M48 0v18" stroke="#ffc94d" stroke-width="4"/><rect x="39" y="14" width="18" height="12" rx="3" fill="#ffc94d"/><circle cx="48" cy="56" r="32" fill="var(--tree)"/><path d="M17 50q15-12 31 0t31 0v13q-15 12-31 0t-31 0z" fill="#fff"/><circle cx="36" cy="38" r="5" fill="#8fd6b5"/></svg>
+<svg viewBox="-46 -26 92 76" aria-hidden="true" fill="#dc3a83"><path d="M0 0C-14-24-42-22-40 0S-14 22 0 0C14-24 42-22 40 0S14 22 0 0zM-3 4L-22 42l11-3 6 9L3 6zM3 4L22 42l-11-3-6 9L-3 6z"/><circle r="8" fill="#ffc2dc"/></svg>
 <h2 tabindex="-1" id="h">Merry Christmas, Taylor!</h2>
 <p>Dear Taylor,</p>
 <p>I wanted to send you more than a quick text this Christmas, because you deserve a proper thank you.</p>
-<p>I am so thankful to be part of AC. Thank you for trusting me and for giving me a place on your team. Trust is a big thing to give someone, and I never take it lightly. It makes me want to show up and give you my best every single time.</p>
+<p>I am so thankful and grateful to you and Connor for the opportunity to be part of AC. I am truly honored to be here. Thank you both for trusting me and for giving me a place on your team. Trust is a big thing to give someone, and it makes me want to show up and give you my best every single time.</p>
 <p>It is easy to get caught up in tasks and to do lists, so I want to say this clearly. I really appreciate you. Not only for the work, but for the person you are. Being able to do this with you is a blessing I am grateful for.</p>
 <p>I hope this Christmas gives you time to slow down, laugh until your cheeks hurt and soak up every moment with the people you love. You deserve all of it.</p>
 <p>Thank you for everything, Taylor. I can’t wait to see what the new year brings for you and for AC.</p>
@@ -80,9 +82,10 @@ h2{font-size:clamp(31px,8vw,44px);color:var(--red);text-align:center;margin-bott
 <button class="pill" id="mus" hidden>Music off</button>
 <script>{
 const $=i=>document.getElementById(i),s=$('all'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const C=['#ffc94d','#ff8f8a','#fff','#e0354f'];
+const C=['#ffd97a','#c9a7ff','#fff','#b8246b'];
 $('balls').innerHTML=[[150,170],[205,190],[248,150],[190,120],[110,290],[165,265],[225,300],[280,265],[85,395],[140,360],[200,425],[262,370],[320,390]].map((p,i)=>'<circle class="b" cx="'+p[0]+'" cy="'+p[1]+'" r="11" fill="'+C[i%4]+'"/>').join('');
-$('pop').innerHTML=Array.from({length:34},(_,i)=>'<i style="background:'+['#ffc94d','#1d7a59','#fff','#e0354f'][i%4]+';--x:'+(Math.random()*640-320)+'px;--y:'+(-80-Math.random()*430)+'px;--r:'+Math.random()*900+'deg"></i>').join('');
+$('pop').innerHTML=Array.from({length:34},(_,i)=>'<i style="background:'+['#dc3a83','#c9a7ff','#fff','#f0609f'][i%4]+';--x:'+(Math.random()*640-320)+'px;--y:'+(-80-Math.random()*430)+'px;--r:'+Math.random()*900+'deg"></i>').join('');
+if(!calm)$('fall').innerHTML=Array.from({length:22},(_,i)=>{const d=10+Math.random()*10;return '<i style="left:'+Math.random()*100+'%;background:'+['#fff','#f58ab6','#d9c2ff'][i%3]+';--x:'+(Math.random()*90-45)+'px;animation-duration:'+d+'s;animation-delay:-'+Math.random()*d+'s"></i>'}).join('');
 let busy=false,ac,out,mute=false;
 const N={G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3,E5:659.3,F5:698.5,G5:784};
 const tune='G4 1 C5 1 C5 .5 D5 .5 C5 .5 B4 .5 A4 1 A4 1 A4 1 D5 1 D5 .5 E5 .5 D5 .5 C5 .5 B4 1 G4 1 G4 1 E5 1 E5 .5 F5 .5 E5 .5 D5 .5 C5 1 A4 1 G4 .5 G4 .5 A4 1 D5 1 B4 1 C5 2 G4 1 C5 1 C5 1 C5 1 B4 2 B4 1 C5 1 B4 1 A4 1 G4 2 D5 1 E5 1 D5 1 C5 1 G5 1 G4 1 G4 .5 G4 .5 A4 1 D5 1 B4 1 C5 2'.split(' ');
